@@ -3,6 +3,7 @@
 
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+        anyrun.url = "github:anyrun-org/anyrun";
 
         parts = {
             url = "github:nix-aria/parts";
@@ -19,15 +20,13 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
-        anyrun.url = "github:anyrun-org/anyrun";
         zen-browser = {
             url = "github:youwen5/zen-browser-flake";
             inputs.nixpkgs.follows = "nixpkgs";
         };
     };
 
-    outputs = inputs @ { self, parts, ... }:
-    let
+    outputs = inputs @ { self, parts, ... }: let
         flake-options = { ... }: {
             options.flake = parts.lib.mkSubmoduleOptions {
                 osModules   = parts.opts.modules {};
@@ -37,37 +36,34 @@
         };
 
         mkFlake = args: module: parts.lib.mkFlake args {
-            imports = [
-                flake-options
-                module
-            ];
+            imports = [ flake-options module ];
         };
     in
-    mkFlake { inherit inputs; } {
-        flake = {
-            inherit parts;
+        mkFlake { inherit inputs; } {
+            imports = parts.import ./modules;
 
-            lib = {
-                inherit (parts) import;
-                inherit mkFlake;
-            };
+            flake = {
+                inherit parts;
 
-            modules = {
-                system = [
-                    inputs.hjem.nixosModules.default
-                    inputs.nix-index-database.nixosModules.default
-                    ({...}: {
-                        hjem = {
-                            clobberByDefault = true;
-                            linker = null;
-                        };
-                    })
-                ] ++ builtins.attrValues self.osModules;
+                lib = {
+                    inherit (parts) import;
+                    inherit mkFlake;
+                };
 
-                home = builtins.attrValues self.homeModules;
+                modules = {
+                    system = [
+                        inputs.hjem.nixosModules.default
+                        inputs.nix-index-database.nixosModules.default
+                        {
+                            hjem = {
+                                clobberByDefault = true;
+                                linker = null;
+                            };
+                        }
+                    ] ++ builtins.attrValues self.osModules;
+
+                    home = builtins.attrValues self.homeModules;
+                };
             };
         };
-
-        imports = parts.import ./modules;
-    };
 }
