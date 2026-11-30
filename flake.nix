@@ -27,12 +27,10 @@
     };
 
     outputs = inputs @ { self, parts, ... }: let
-        flake-options = { ... }: {
-            options.flake = parts.lib.mkSubmoduleOptions {
-                osModules   = parts.opts.modules {};
-                homeModules = parts.opts.modules {};
-                lib         = parts.opts.any {};
-            };
+        flake-options.options.flake = parts.lib.mkSubmoduleOptions {
+            osModules   = parts.opts.modules {};
+            homeModules = parts.opts.modules {};
+            lib         = parts.opts.any {};
         };
 
         mkFlake = args: module: parts.lib.mkFlake args {
