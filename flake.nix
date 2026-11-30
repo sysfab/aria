@@ -26,17 +26,30 @@
         };
     };
 
-    outputs = inputs @ { self, ... }:
+    outputs = inputs @ { self, parts, ... }:
     let
-        modules = (inputs.parts.import ./modules);
+        flake-options = { ... }: {
+            options.flake = parts.lib.mkSubmoduleOptions {
+                osModules   = parts.opts.modules {};
+                homeModules = parts.opts.modules {};
+                lib         = parts.opts.any {};
+            };
+        };
+
+        mkFlake = args: module: parts.lib.mkFlake args {
+            imports = [
+                flake-options
+                module
+            ];
+        };
     in
-    inputs.parts.lib.mkFlake { inherit inputs; } {
+    mkFlake { inherit inputs; } {
         flake = {
-            parts = inputs.parts;
+            inherit parts;
 
             lib = {
-                import = inputs.parts.import;
-                mkFlake = inputs.parts.lib.mkFlake;
+                inherit (parts) import;
+                inherit mkFlake;
             };
 
             modules = {
@@ -55,25 +68,6 @@
             };
         };
 
-        imports = [
-            ({lib, ...}: {
-                options.flake = {
-                    osModules = lib.mkOption {
-                        type = lib.types.lazyAttrsOf lib.types.deferredModule;
-                        default = { };
-                    };
-
-                    homeModules = lib.mkOption {
-                        type = lib.types.lazyAttrsOf lib.types.deferredModule;
-                        default = { };
-                    };
-
-                    lib = lib.mkOption {
-                        type = lib.types.lazyAttrsOf lib.types.raw;
-                        default = {};
-                    };
-                };
-            })
-        ] ++ modules;
+        imports = parts.import ./modules;
     };
 }
