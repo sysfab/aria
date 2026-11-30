@@ -1,7 +1,7 @@
 { ... }:
 
 {
-    flake.nixosModules.pipewire = { ... }: {
+    flake.osModules.pipewire = { ... }: {
         security.rtkit.enable = true;
         services.pipewire = {
             enable = true;

@@ -1,7 +1,7 @@
 { ... }:
 
 {
-    flake.nixosModules.styling = { ... }: {
+    flake.osModules.styling = { ... }: {
         programs.dconf = {
             enable = true;
 

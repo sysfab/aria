@@ -1,7 +1,7 @@
 { lib, ... }:
 
 {
-    flake.nixosModules.shell = { pkgs, ... }: {
+    flake.osModules.shell = { pkgs, ... }: {
         environment.systemPackages = with pkgs; [
             bat
             eza

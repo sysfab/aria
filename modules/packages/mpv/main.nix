@@ -1,7 +1,7 @@
 { ... }:
 
 {
-    flake.nixosModules.mpv = { pkgs, ... }: {
+    flake.osModules.mpv = { pkgs, ... }: {
         aria.scripts.mpv-clipboard = ''
             url=$(wl-paste --no-newline)
 

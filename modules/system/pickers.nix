@@ -1,7 +1,7 @@
 { lib, ... }:
 
 {
-    flake.nixosModules.default-pickers = { ... }: {
+    flake.osModules.default-pickers = { ... }: {
         aria.pickers = {
             power = {
                 name = "Power";
@@ -40,7 +40,7 @@
         };
     };
 
-    flake.nixosModules.pickers = { config, pkgs, ... }:
+    flake.osModules.pickers = { config, pkgs, ... }:
     let
         inherit (lib) types;
 

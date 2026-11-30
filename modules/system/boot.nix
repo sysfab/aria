@@ -1,7 +1,7 @@
 { ... }:
 
 {
-    flake.nixosModules.boot = { ... }: {
+    flake.osModules.boot = { ... }: {
         boot = {
             loader = {
                 limine = {

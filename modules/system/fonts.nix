@@ -1,7 +1,7 @@
 { ... }:
 
 {
-    flake.nixosModules.fonts = { pkgs, ... }: {
+    flake.osModules.fonts = { pkgs, ... }: {
         fonts = {
             packages = with pkgs; [
                 noto-fonts

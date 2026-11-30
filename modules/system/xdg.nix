@@ -1,7 +1,7 @@
 { ... }:
 
 {
-    flake.nixosModules.xdg = { pkgs, ... }:
+    flake.osModules.xdg = { pkgs, ... }:
     let
         nautilus = "org.gnome.Nautilus.desktop";
         zen = "io.github.zen_browser.zen.desktop";

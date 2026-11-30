@@ -1,7 +1,7 @@
 { ... }:
 
 {
-    flake.nixosModules.appimage = { ... }: {
+    flake.osModules.appimage = { ... }: {
         programs.appimage = {
             enable = true;
             binfmt = true;

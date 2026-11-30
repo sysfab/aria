@@ -1,7 +1,7 @@
 { ... }:
 
 {
-    flake.nixosModules.zed = { pkgs, ... }: {
+    flake.osModules.zed = { pkgs, ... }: {
         environment.systemPackages = with pkgs; [
             zed-editor
             nixd

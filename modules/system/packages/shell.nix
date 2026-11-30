@@ -1,7 +1,7 @@
 { ... }:
 
 {
-    flake.nixosModules.shell-packages = { pkgs, ... }: {
+    flake.osModules.shell-packages = { pkgs, ... }: {
         environment.systemPackages = with pkgs; [
             zip
             unzip

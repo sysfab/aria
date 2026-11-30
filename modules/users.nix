@@ -1,7 +1,7 @@
 { self, lib, ... }:
 
 {
-    flake.nixosModules.users = { config, options, pkgs, ... }:
+    flake.osModules.users = { config, options, pkgs, ... }:
     let
         nativeUserOptions =
             options.users.users.type.nestedTypes.elemType.getSubOptions [];

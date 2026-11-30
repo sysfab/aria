@@ -1,7 +1,7 @@
 { lib, ... }:
 
 {
-    flake.nixosModules.waybar = { pkgs, ... }: {
+    flake.osModules.waybar = { pkgs, ... }: {
         aria.pickers.actions.commands = {
             toggle-bar = {
                 name = "Toggle bar";

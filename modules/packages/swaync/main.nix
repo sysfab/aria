@@ -1,7 +1,7 @@
 { ... }:
 
 {
-    flake.nixosModules.swaync = { pkgs, ... }: {
+    flake.osModules.swaync = { pkgs, ... }: {
         environment.systemPackages = with pkgs; [
             swaynotificationcenter
         ];

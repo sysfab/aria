@@ -7,7 +7,7 @@ let
     default = "${folder}/.default.png";
 in
 {
-    flake.nixosModules.wallpapers = { config, pkgs, ... }:
+    flake.osModules.wallpapers = { config, pkgs, ... }:
     let
         aria-wallpaper-set = pkgs.writeShellScriptBin "aria-wallpaper-set" ''
             wallpapers="$HOME/${folder}"

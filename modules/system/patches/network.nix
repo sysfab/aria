@@ -1,7 +1,7 @@
 { lib, ... }:
 
 {
-    flake.nixosModules.network = { pkgs, config, ... }: {
+    flake.osModules.network = { pkgs, config, ... }: {
         networking.networkmanager.enable = lib.mkDefault true;
 
         # Fixes

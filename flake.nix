@@ -49,7 +49,7 @@
                             linker = null;
                         };
                     })
-                ] ++ builtins.attrValues self.nixosModules;
+                ] ++ builtins.attrValues self.osModules;
 
                 home = builtins.attrValues self.homeModules;
             };
@@ -58,6 +58,11 @@
         imports = [
             ({lib, ...}: {
                 options.flake = {
+                    osModules = lib.mkOption {
+                        type = lib.types.lazyAttrsOf lib.types.deferredModule;
+                        default = { };
+                    };
+
                     homeModules = lib.mkOption {
                         type = lib.types.lazyAttrsOf lib.types.deferredModule;
                         default = { };

@@ -1,7 +1,7 @@
 { inputs, ... }:
 
 {
-    flake.nixosModules.anyrun = { ... }: {
+    flake.osModules.anyrun = { ... }: {
         environment.systemPackages = [
             inputs.anyrun.packages.x86_64-linux.anyrun-with-all-plugins
         ];

@@ -5,7 +5,7 @@ let
     cursor_name = "Moga-Cursor";
 in
 {
-    flake.nixosModules.cursor = { pkgs, ... }:
+    flake.osModules.cursor = { pkgs, ... }:
     let
         cursor = pkgs.stdenv.mkDerivation {
             pname = cursor_name;

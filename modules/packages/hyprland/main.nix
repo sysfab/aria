@@ -1,7 +1,7 @@
 { lib, ... }:
 
 {
-    flake.nixosModules.hyprland = { config, pkgs, ... }:
+    flake.osModules.hyprland = { config, pkgs, ... }:
     let
         plugin_paths = [
             #"/run/current-system/sw/..."

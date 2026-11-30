@@ -1,7 +1,7 @@
 { ... }:
 
 {
-    flake.nixosModules.git = { pkgs, ... }: {
+    flake.osModules.git = { pkgs, ... }: {
         programs.git = {
             enable = true;
 

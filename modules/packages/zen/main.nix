@@ -1,7 +1,7 @@
 { inputs, ... }:
 
 {
-    flake.nixosModules.zen = { pkgs, ... }:
+    flake.osModules.zen = { pkgs, ... }:
     let
         zen = import (fetchTarball {
             url = "https://github.com/youwen5/zen-browser-flake/archive/458cd16116c362a5e92d5db6bdc3599e4e8b1f4a.tar.gz";

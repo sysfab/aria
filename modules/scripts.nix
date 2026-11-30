@@ -8,7 +8,7 @@
         fi
     '';
 
-    flake.nixosModules.scripts = { config, pkgs, ... }: {
+    flake.osModules.scripts = { config, pkgs, ... }: {
         options.aria = {
             flake = lib.mkOption {
                 type = lib.types.str;
