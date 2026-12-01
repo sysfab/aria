@@ -26,18 +26,8 @@
         };
     };
 
-    outputs = inputs @ { self, parts, ... }: let
-        flake-options.options.flake = parts.lib.mkSubmoduleOptions {
-            osModules   = parts.opts.modules {};
-            homeModules = parts.opts.modules {};
-            lib         = parts.opts.any {};
-        };
-
-        mkFlake = args: module: parts.lib.mkFlake args {
-            imports = [ flake-options module ];
-        };
-    in
-        mkFlake { inherit inputs; } {
+    outputs = inputs @ { self, parts, ... }:
+        parts.lib.mkFlake { inherit inputs; } {
             imports = parts.import ./modules;
 
             flake = {
@@ -45,7 +35,7 @@
 
                 lib = {
                     inherit (parts) import;
-                    inherit mkFlake;
+                    mkFlake = parts.lib.mkFlake;
                 };
 
                 modules = {
