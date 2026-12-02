@@ -106,7 +106,7 @@ in {
 
     flake.homeModules.wallpapers = { ... }: {
         files = {
-            "${default}".source = ../../media/background.png;
+            "${default}".source = ../../extra/background.png;
         };
     };
 }
