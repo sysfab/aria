@@ -1,14 +1,11 @@
-{ ... }:
+{ lib, ... }:
 
 let
     folder = "Pictures/Wallpapers";
-
     selected = "${folder}/.selected.txt";
     default = "${folder}/.default.png";
-in
-{
-    flake.osModules.wallpapers = { config, pkgs, ... }:
-    let
+in {
+    flake.osModules.wallpapers = { config, pkgs, ... }: let
         aria-wallpaper-set = pkgs.writeShellScriptBin "aria-wallpaper-set" ''
             wallpapers="$HOME/${folder}"
             selected="$HOME/${selected}"
@@ -93,10 +90,9 @@ in
 
             aria-wallpaper-set "''${files[index]##*/}"
         '';
-    in
-    {
+    in {
         aria.pickers.wallpaper = {
-            name = "Change wallpapers";
+            name = lib.mkDefault "Change wallpapers";
             command = "aria-pick-wallpaper";
         };
 

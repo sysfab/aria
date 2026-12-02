@@ -1,7 +1,7 @@
 { self, lib, inputs, ... }:
 
 {
-    flake.os = {
+    flake.nixos = {
         system ? "x86_64-linux",
         modules ? [],
         homeModules ? [],

@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 
 {
     flake.osModules.zed = { pkgs, ... }: {
@@ -9,7 +9,7 @@
         ];
     };
 
-    flake.homeModules.zed = { lib, ... }: {
+    flake.homeModules.zed = { ... }: {
         aria.shell.aliases = {
             code = lib.mkDefault "zeditor";
         };

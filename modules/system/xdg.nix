@@ -1,14 +1,12 @@
 { ... }:
 
 {
-    flake.osModules.xdg = { pkgs, ... }:
-    let
+    flake.osModules.xdg = { pkgs, ... }: let
         nautilus = "org.gnome.Nautilus.desktop";
         zen = "io.github.zen_browser.zen.desktop";
         codium = "codium.desktop";
         mpv = "mpv.desktop";
-    in
-    {
+    in {
         xdg = {
             icons.enable = true;
 

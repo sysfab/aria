@@ -4,26 +4,26 @@
     flake.osModules.default-pickers = { ... }: {
         aria.pickers = {
             power = {
-                name = "Power";
+                name = lib.mkDefault "Power";
                 order = lib.mkDefault 10;
 
                 commands = {
                     shutdown = {
-                        name = "Shutdown";
+                        name = lib.mkDefault "Shutdown";
                         order = lib.mkDefault 10;
 
                         command = lib.mkDefault "shutdown now";
                     };
 
                     reboot = {
-                        name = "Reboot";
+                        name = lib.mkDefault "Reboot";
                         order = lib.mkDefault 20;
 
                         command = lib.mkDefault "systemctl reboot";
                     };
 
                     logout = {
-                        name = "Logout";
+                        name = lib.mkDefault "Logout";
                         order = lib.mkDefault 30;
 
                         command = lib.mkDefault "sudo pkill -u \${USER}";
@@ -40,31 +40,30 @@
         };
     };
 
-    flake.osModules.pickers = { config, pkgs, ... }:
-    let
-        inherit (lib) types;
+    flake.osModules.pickers = { config, pkgs, ... }: let
+        inherit (lib) mkOption types;
 
         picker = types.submodule ({ name, ... }: {
             options = {
-                name = lib.mkOption {
-                    type = types.str;
+                name = mkOption {
+                    type = types.singleLineStr;
                     default = name;
                     description = "Display name of the picker";
                 };
 
-                command = lib.mkOption {
+                command = mkOption {
                     type = types.nullOr types.str;
                     default = null;
                     description = "Command to execute";
                 };
 
-                commands = lib.mkOption {
+                commands = mkOption {
                     type = types.attrsOf picker;
                     default = {};
                     description = "Nested picker entries";
                 };
 
-                order = lib.mkOption {
+                order = mkOption {
                     type = types.int;
                     default = 100;
                     description = "Display order (lower values appear first)";
@@ -133,16 +132,15 @@
                         ;;
                 esac
             '';
-    in
-    {
+    in {
         options.aria = {
-            picker.handler = lib.mkOption {
+            picker.handler = mkOption {
                 type = types.str;
                 default = "";
                 description = "Command that returns the picked choice";
             };
 
-            pickers = lib.mkOption {
+            pickers = mkOption {
                 type = types.attrsOf picker;
                 default = {};
                 description = "Available picker entries";

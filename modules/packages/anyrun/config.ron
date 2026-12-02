@@ -4,9 +4,13 @@ Config(
 
     x: Fraction(0.5),
     y: Fraction(0),
-
     width: Fraction(1),
     height: Absolute(1),
+
+    plugins: [
+        "libapplications.so",
+        "libnix_run.so",
+    ],
 
     close_on_click: true,
     show_results_immediately: true,
@@ -14,11 +18,6 @@ Config(
     hide_icons: true,
     hide_plugin_info: false,
     max_entries: None,
-
-    plugins: [
-        "libapplications.so",
-        "libnix_run.so",
-    ],
 
     keybinds: [
         Keybind(

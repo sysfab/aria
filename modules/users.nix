@@ -1,10 +1,8 @@
 { self, lib, ... }:
 
 {
-    flake.osModules.users = { config, options, pkgs, ... }:
-    let
-        nativeUserOptions =
-            options.users.users.type.nestedTypes.elemType.getSubOptions [];
+    flake.osModules.users = { config, options, pkgs, ... }: let
+        nativeUserOptions = options.users.users.type.nestedTypes.elemType.getSubOptions [];
 
         ariaUserType = lib.types.submodule ({ name, ... }: {
             options =
@@ -27,18 +25,17 @@
             config = {
                 name = lib.mkDefault name;
                 group = lib.mkDefault "users";
+
                 home = lib.mkDefault "/home/${name}";
                 createHome = lib.mkDefault true;
-                useDefaultShell = lib.mkDefault true;
 
+                useDefaultShell = lib.mkDefault true;
                 shell = lib.mkDefault pkgs.zsh;
             };
         });
 
-        cfg = config.aria.users;
-        enabledUsers = lib.filterAttrs (_: user: user.enable) cfg;
-    in
-    {
+        enabledUsers = lib.filterAttrs (_: user: user.enable) config.aria.users;
+    in {
         options.aria.users = lib.mkOption {
             type = lib.types.attrsOf ariaUserType;
             default = {};

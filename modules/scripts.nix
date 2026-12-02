@@ -11,7 +11,7 @@
     flake.osModules.scripts = { config, pkgs, ... }: {
         options.aria = {
             flake = lib.mkOption {
-                type = lib.types.str;
+                type = lib.types.singleLineStr;
                 default = "";
             };
 
@@ -64,7 +64,7 @@
             assertions = [
                 {
                     assertion = config.aria.flake != "";
-                    message = "aria.flake must be defined - it's your system flake path";
+                    message = "aria.flake must be defined - it's your system's flake path";
                 }
             ];
         };

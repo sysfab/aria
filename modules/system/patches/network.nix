@@ -1,7 +1,7 @@
 { lib, ... }:
 
 {
-    flake.osModules.network = { pkgs, config, ... }: {
+    flake.osModules.network = { config, pkgs, ... }: {
         networking.networkmanager.enable = lib.mkDefault true;
 
         # Fixes

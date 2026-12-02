@@ -143,7 +143,7 @@ function Input(input)
 
             kb_variant = "",
             kb_model = "",
-            kb_options = "caps:menu,grp:alt_shift_toggle",
+            kb_options = lib.join(input.options or { "grp:alt_shift_toggle" }, ","),
             kb_rules = "",
 
             follow_mouse = 1,
@@ -164,6 +164,7 @@ Monitors = function(monitors)
         })
 
         MONITORS[monitor] = hl_mon
+
         if settings.default == true then
             DEFAULT_MONITOR = hl_mon
             Config({
@@ -171,6 +172,12 @@ Monitors = function(monitors)
                     default_monitor = monitor
                 }
             })
+        end
+
+        if settings.workspaces ~= nil then
+            for _, workspace in ipairs(settings.workspaces) do
+                WorkspaceRules( { workspace = tostring(workspace), monitor = monitor } )
+            end
         end
     end
 end
@@ -233,7 +240,6 @@ Translucent = function(...)
     end
 end
 
--- Constants
 for i = string.byte("A"), string.byte("Z") do
     local key = string.char(i)
     _G[key] = key

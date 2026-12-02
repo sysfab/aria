@@ -6,6 +6,16 @@
         services.gvfs.enable = true;
 
         environment.systemPackages = with pkgs; [
+            # packages
+            nautilus
+            pavucontrol
+            qpwgraph
+            gnome-system-monitor
+
+            # themes
+            adw-gtk3
+            gnome-themes-extra
+
             # utils, libs
             gsettings-desktop-schemas
             glib
@@ -16,16 +26,6 @@
             pulseaudio
             wl-clipboard
             wtype
-
-            # themes
-            adw-gtk3
-            gnome-themes-extra
-
-            # packages
-            nautilus
-            pavucontrol
-            qpwgraph
-            gnome-system-monitor
         ];
     };
 }

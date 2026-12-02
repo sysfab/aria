@@ -1,8 +1,7 @@
 { lib, ... }:
 
 {
-    flake.osModules.hyprland = { config, pkgs, ... }:
-    let
+    flake.osModules.hyprland = { config, pkgs, ... }: let
         plugin_paths = [
             #"/run/current-system/sw/..."
         ];
@@ -19,8 +18,7 @@
                 hyprctl plugin load ${path}
             '') plugin_paths)}
         '';
-    in
-    {
+    in {
         options.aria.hyprland = {
             enable = lib.mkOption {
                 type = lib.types.bool;

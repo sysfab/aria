@@ -7,6 +7,14 @@
             eza
             ripgrep
             zoxide
+
+            zip
+            unzip
+            fd
+            jq
+            wget
+            curl
+            usbutils
         ];
 
         programs.zsh = {
@@ -15,6 +23,7 @@
         };
 
         programs.starship.enable = true;
+        programs.nix-index-database.comma.enable = true;
 
         programs.command-not-found.enable = false;
         programs.nix-index.enableZshIntegration = false;
@@ -23,7 +32,7 @@
     flake.homeModules.shell = { config, ... }: {
         options.aria.shell = {
             aliases = lib.mkOption {
-                type = lib.types.attrsOf lib.types.str;
+                type = lib.types.attrsOf lib.types.singleLineStr;
                 default = {};
                 description = "Shell aliases";
             };
