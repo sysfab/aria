@@ -28,7 +28,7 @@
 
     outputs = inputs @ { self, parts, ... }:
         parts.lib.mkFlake { inherit inputs; } {
-            imports = parts.import.asList ./modules;
+            imports = parts.import.list ./modules;
 
             flake = {
                 inherit parts;
