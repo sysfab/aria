@@ -4,8 +4,8 @@ Opinionated NixOS configuration bundled with tools that help you to create your 
 
 # Screenshots
 
-![Nautilus and notifications menu](media/1.png)  
-![App picker](media/2.png)  
+![Nautilus and notifications menu](extra/media/1.png)  
+![App picker](extra/media/2.png)  
 
 # Software
 |                |          |
