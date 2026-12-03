@@ -26,29 +26,11 @@
         };
     };
 
-    outputs = inputs @ { self, parts, ... }:
+    outputs = inputs @ { self, parts, ... }: let
+        importlib = import ./import.nix { inherit inputs; };
+    in
         parts.lib.mkFlake { inherit inputs; } {
-            imports = parts.import.list ./modules;
-
-            flake = {
-                inherit parts;
-                inherit (parts) import;
-                lib.mkFlake = parts.lib.mkFlake;
-
-                modules = {
-                    system = [
-                        inputs.hjem.nixosModules.default
-                        inputs.nix-index-database.nixosModules.default
-                        {
-                            hjem = {
-                                clobberByDefault = true;
-                                linker = null;
-                            };
-                        }
-                    ] ++ builtins.attrValues self.osModules;
-
-                    home = builtins.attrValues self.homeModules;
-                };
-            };
+            imports = importlib.list ./loaders;
+            flake.import = importlib;
         };
 }
